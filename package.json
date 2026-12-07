@@ -19,20 +19,20 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
-    "app-root-path": "^2.2.1",
-    "glob": "^10.4.2",
-    "inquirer": "^7.0.5",
+    "app-root-path": "^3.1.0",
+    "glob": "^15.0.0",
+    "inquirer": "^8.2.7",
     "pad-right": "^0.2.2",
-    "shelljs": "^0.8.5",
+    "shelljs": "^0.10.0",
     "signale": "^1.4.0",
-    "word-wrap": "^1.2.3"
+    "word-wrap": "^1.2.5"
   },
   "devDependencies": {
-    "commitizen": "^4.2.4",
-    "eslint": "8.57.0",
+    "commitizen": "^4.3.2",
+    "eslint": "8.57.1",
     "eslint-config-mailonline": "^13.0.2",
     "husky": "^9.0.11",
-    "semantic-release": "^22.0.12"
+    "semantic-release": "^26.0.1"
   },
   "release": {
     "branches": [
