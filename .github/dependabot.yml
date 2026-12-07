@@ -1,0 +1,36 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: chore
+    pull-request-branch-name:
+      prefix: chore
+      separator: /
+      branch-name-case: lowercase
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+      - npm
+    commit-message:
+      prefix: chore
+    pull-request-branch-name:
+      prefix: chore
+      separator: /
+      branch-name-case: lowercase
