@@ -3,6 +3,7 @@
   "version": "0.0.0-semantically-released",
   "description": "MOL Commitizen adapter following the conventional-changelog format",
   "main": "index.js",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "test": "echo \"No test specified\" && exit 0",
     "lint": "eslint './**/*.js'",
@@ -38,10 +39,6 @@
       "master"
     ]
   },
-  "resolutions": {
-    "lodash": "^4.17.21",
-    "trim-newlines": "^3.0.1"
-  },
   "config": {
     "commitizen": {
       "path": "./index.js",
@@ -58,5 +55,8 @@
         ]
       }
     }
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
   }
 }

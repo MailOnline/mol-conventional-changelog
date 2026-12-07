@@ -7,25 +7,30 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Setup Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
-          cache: 'yarn'
+          node-version-file: .nvmrc
+          package-manager-cache: false
           check-latest: true
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        # GitHub-hosted runners cannot reach verdaccio, so resolve the lockfile against npmjs
+        run: npm ci --registry=https://registry.npmjs.org/ --replace-registry-host=always --ignore-scripts
       - name: Run tests
-        run: yarn run test
+        run: npm run test
       - name: Lint code
-        run: yarn run lint
+        run: npm run lint
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: yarn run semantic-release
+        run: npm run semantic-release
